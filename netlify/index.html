@@ -15,13 +15,13 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:#f8fafc;color:#1f2937;padding-bottom:84px}
-header{background:#fff;color:#3f4140;padding:8px 12px;border-bottom:3px solid #b18147;position:relative}#inst{position:absolute;right:10px;top:10px;background:#9a6a32;color:#fff;border:0;border-radius:18px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer}
+header{background:#fff;color:#3f4140;padding:8px max(12px,calc((100vw - 600px)/2 + 12px));border-bottom:3px solid #b18147;position:relative}#inst{position:absolute;right:max(10px,calc((100vw - 600px)/2 + 10px));top:10px;background:#9a6a32;color:#fff;border:0;border-radius:18px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer}
 header img{height:26px;display:block;margin-bottom:5px}
 header div{min-width:0}header b{font-size:13px;color:#3f4140;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header small{display:block;color:#6b7280;margin-top:2px;font-size:12px}
-nav{display:flex;background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:5}
+nav{display:flex;padding:0 max(0px,calc((100vw - 600px)/2));background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:5}
 nav button{flex:1;padding:12px 4px;white-space:nowrap;border:0;background:none;font-size:15px;color:#6b7280;border-bottom:3px solid transparent}
 nav button.on{color:#9a6a32;border-color:#9a6a32;font-weight:600}
-main{padding:12px;max-width:720px;margin:auto}
+main{padding:12px;max-width:600px;margin:auto}
 .card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px;margin-bottom:12px}
 h3{margin:0 0 8px;font-size:15px;color:#9a6a32}
 label{display:block;font-size:12px;color:#6b7280;margin:8px 0 3px}
@@ -47,7 +47,7 @@ button.x{background:none;border:0;color:#dc2626;font-size:13px;padding:4px}
 .chip{display:inline-block;margin:4px 4px 0 0;padding:5px 8px;border:1px solid #9a6a32;color:#9a6a32;border-radius:99px;font-size:12px;background:#fff}
 .tag{font-size:11px;padding:1px 6px;border-radius:99px;background:#f3e6d3;color:#7a5428}
 .ok{color:#15803d}.bad{color:#dc2626}
-#bar{position:fixed;left:0;right:0;bottom:var(--lift,0px);background:#fff;border-top:1px solid #e5e7eb;padding:10px 12px;display:flex;gap:8px;z-index:9}
+#bar{position:fixed;left:0;right:0;bottom:var(--lift,0px);background:#fff;border-top:1px solid #e5e7eb;padding:10px max(12px,calc((100vw - 600px)/2 + 12px));display:flex;gap:8px;z-index:9}
 #bar button{flex:1}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;background:#111827;color:#fff;padding:8px 14px;border-radius:8px;font-size:14px;display:none;z-index:20;max-width:90%}
 .hide{display:none!important}
@@ -236,7 +236,7 @@ function installApp(){
 }
 function alertIOS(){toast('iPhone：Safari 點下方「分享」→「加入主畫面」',6000)}
 window.addEventListener('load',function(){
-  if(!HAS_GAS){var L=typeof window.BAR_LIFT==='number'?window.BAR_LIFT:56;document.documentElement.style.setProperty('--lift',L+'px');document.body.style.paddingBottom=(84+L)+'px'}
+  if(!HAS_GAS){var L=typeof window.BAR_LIFT==='number'?window.BAR_LIFT:0;document.documentElement.style.setProperty('--lift',L+'px');document.body.style.paddingBottom=(84+L)+'px'}
   var b=document.getElementById('inst');
   if(!HAS_GAS&&!isApp&&isIOS&&b){b.classList.remove('hide')}
   if(!HAS_GAS&&'serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js')}catch(e){}
